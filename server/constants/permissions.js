@@ -1,0 +1,17 @@
+const { ROLES } = require('./roles');
+
+// Simple capability map used by permissionMiddleware. Kept flat and explicit
+// rather than clever, so it's easy to audit for a healthcare-adjacent app.
+const PERMISSIONS = Object.freeze({
+  MANAGE_USERS: [ROLES.ADMIN],
+  MANAGE_HOSPITALS: [ROLES.ADMIN],
+  MANAGE_BEDS: [ROLES.ADMIN, ROLES.HOSPITAL_STAFF],
+  VERIFY_DONATIONS: [ROLES.ADMIN, ROLES.BLOOD_STAFF],
+  MANAGE_BLOOD_INVENTORY: [ROLES.ADMIN, ROLES.BLOOD_STAFF],
+  APPROVE_BLOOD_REQUESTS: [ROLES.ADMIN, ROLES.BLOOD_STAFF],
+  APPROVE_BED_REQUESTS: [ROLES.ADMIN, ROLES.HOSPITAL_STAFF],
+  VIEW_REPORTS: [ROLES.ADMIN, ROLES.BLOOD_STAFF, ROLES.HOSPITAL_STAFF],
+  VIEW_AUDIT_LOG: [ROLES.ADMIN],
+});
+
+module.exports = { PERMISSIONS };

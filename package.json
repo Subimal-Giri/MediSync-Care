@@ -1,0 +1,21 @@
+{
+  "name": "mediSync-care",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MediSync Care - Intelligent Real-Time Hospital Bed and Blood Resource Management System",
+  "scripts": {
+    "install:all": "npm install --prefix server && npm install --prefix client",
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm run dev --prefix client",
+    "seed": "npm run seed --prefix server",
+    "test": "jest --runInBand",
+    "test:unit": "jest --runInBand tests/unit",
+    "test:integration": "jest --runInBand tests/integration"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "mongodb-memory-server": "^10.0.0",
+    "mongoose": "^8.6.0",
+    "supertest": "^7.0.0"
+  }
+}
